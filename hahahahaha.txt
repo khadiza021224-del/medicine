@@ -1,0 +1,50 @@
+clc;
+clear;
+close all;
+
+fs = 1000;              
+t = 0:1/fs:1; 
+fm = 5;     
+Am = 2;
+Ac = 6;
+fc = 50;
+
+m = Am*sin(2*pi*fm*t);
+c = Ac*sin(2*pi*fc*t);
+mu = Am/Ac;
+s = (Ac + m).*sin(2*pi*fc*t);
+
+%demodulation__
+Am_demodulation = s.*c;
+[b,a] = butter(6,(60).*(2/fs)); 
+demod_signal= filtfilt(a,b,(Am_demodulation-200)./10);
+
+figure;
+subplot(4,1,1);
+plot(t,m);
+ylabel('amplitude');
+xlabel ('time');
+title ('modulation/baseband signal');
+grid on;
+
+subplot(4,1,2);
+plot(t,c*Am);
+ylabel('amplitude');
+xlabel ('time');
+title(' carrier Signal');
+grid on
+
+subplot(4,1,3);
+plot(t,c);
+ylabel('amplitude');
+xlabel ('time (s)');
+title('amplitude Modulation Signal');
+grid on
+
+
+subplot(4,1,4);
+plot(t,demod_signal);
+ylabel('amplitude');
+xlabel ('time (s)');
+title('De-Modulation Signal');
+grid on
